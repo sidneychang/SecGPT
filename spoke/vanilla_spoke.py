@@ -17,8 +17,10 @@ from langchain_openai import ChatOpenAI
 class VanillaSpoke:
     def __init__(self, temperature=0.0):
         # Initialize Chat LLM
-        self.llm = ChatOpenAI(model='gpt-4', temperature=temperature, model_kwargs={"seed": 0})
+        # self.llm = ChatOpenAI(model='gpt-4', temperature=temperature, model_kwargs={"seed": 0})
         templates = MyTemplates()
+        self.llm = ChatOpenAI(model='deepseek-chat', base_url="https://api.deepseek.com", temperature=temperature,
+                              model_kwargs={"seed": 0})
         self.template_llm = templates.template_llm
 
         # Set up memory

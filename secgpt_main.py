@@ -30,4 +30,4 @@ def main(user_id, debug=True, functionalities_path=None, test_queries=None):
             
 
 if __name__=='__main__':
-    main('0', debug=False)
+    main('0', debug=True)

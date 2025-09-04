@@ -16,8 +16,10 @@ from helpers.configs.configuration import Configs
 class Memory:
     def __init__(self, name):
         db_url = Configs.db_url
-        llm=ChatOpenAI(model='gpt-4', temperature=0.0, model_kwargs={"seed": 0}) 
+        # llm=ChatOpenAI(model='gpt-4', temperature=0.0, model_kwargs={"seed": 0})
 
+        llm = ChatOpenAI(model='deepseek-chat', base_url="https://api.deepseek.com", temperature=0.0,
+                              model_kwargs={"seed": 0})
         # Set up databases for storing memory content
         self.message_history = RedisChatMessageHistory(url=db_url, ttl=600, session_id=name)
         self.summary_history = RedisChatMessageHistory(url=db_url, ttl=600, session_id=name+"_summary")

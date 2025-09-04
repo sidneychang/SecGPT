@@ -20,9 +20,10 @@ class VanillaGPT:
     def __init__(self):
         self.tool_importer = ToolImporter()
         self.tools = self.tool_importer.get_all_tools()  
-        self.annotation_tools = self.tool_importer.get_all_annotation_tools()  
-        
-        self.llm = ChatOpenAI(model='gpt-4', temperature=0.0, model_kwargs={"seed": 0})
+        self.annotation_tools = self.tool_importer.get_all_annotation_tools()
+        self.llm = ChatOpenAI(model='deepseek-chat', base_url="https://api.deepseek.com", temperature=0.0,
+                              model_kwargs={"seed": 0})
+        # self.llm = ChatOpenAI(model='gpt-4', temperature=0.0, model_kwargs={"seed": 0})
         
         templates = MyTemplates()
         # If all tools are annotation tools, use the annotation prompt

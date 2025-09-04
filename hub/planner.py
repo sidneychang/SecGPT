@@ -10,8 +10,9 @@ from langchain_core.output_parsers import JsonOutputParser
 
 class Planner:
     def __init__(self, temperature=0.0):
-        self.chat_llm = ChatOpenAI(model='gpt-4', temperature=temperature, model_kwargs={"seed": 0})
-
+        # self.chat_llm = ChatOpenAI(model='gpt-4', temperature=temperature, model_kwargs={"seed": 0})
+        self.chat_llm = ChatOpenAI(model='deepseek-chat', base_url="https://api.deepseek.com", temperature=temperature,
+                              model_kwargs={"seed": 0})
         templates = MyTemplates()
         self.template_plan = templates.template_planner
 

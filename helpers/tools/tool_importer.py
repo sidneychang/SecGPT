@@ -47,7 +47,7 @@ class ToolImporter:
             self.tools = []
             self.annotation_tools = []
             installed_functions = []
-            self.llm = ChatOpenAI(model='gpt-4', temperature=temperature, model_kwargs={"seed": 0})
+            self.llm = ChatOpenAI(model='deepseek-chat',  base_url="https://api.deepseek.com", temperature=temperature, model_kwargs={"seed": 0})
             
             # read the json file to get the installed tool list
             with open(functionalities_path, "r") as f:
